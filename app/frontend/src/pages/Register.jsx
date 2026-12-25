@@ -5,7 +5,7 @@ import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { toast } from "sonner";
-import { formatApiError } from "../lib/api";
+import { formatApiError, IS_DEMO } from "../lib/api";
 
 export default function Register() {
   const { user, register } = useAuth();
@@ -51,10 +51,12 @@ export default function Register() {
             <Label className="text-xs uppercase tracking-[0.2em] font-mono">Email</Label>
             <Input data-testid="register-email-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="mt-1.5" />
           </div>
-          <div>
-            <Label className="text-xs uppercase tracking-[0.2em] font-mono">Password</Label>
-            <Input data-testid="register-password-input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required className="mt-1.5" />
-          </div>
+          {!IS_DEMO && (
+            <div>
+              <Label className="text-xs uppercase tracking-[0.2em] font-mono">Password</Label>
+              <Input data-testid="register-password-input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required className="mt-1.5" />
+            </div>
+          )}
         </div>
         <Button type="submit" disabled={loading} data-testid="register-submit-button" className="w-full bg-neutral-900 hover:bg-neutral-800 text-white h-11">
           {loading ? "Creating…" : "Create account"}

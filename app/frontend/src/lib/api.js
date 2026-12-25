@@ -3,9 +3,15 @@ import axios from "axios";
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
 export const API_BASE = `${BACKEND_URL}/api`;
 
+/** Built without a backend URL: src/demo answers the API calls inside the browser. */
+export const IS_DEMO = !BACKEND_URL;
+
 export const api = axios.create({
   baseURL: API_BASE,
   withCredentials: true,
+  ...(IS_DEMO && {
+    adapter: async (config) => (await import("../demo/adapter.js")).demoAdapter(config),
+  }),
 });
 
 api.interceptors.response.use(

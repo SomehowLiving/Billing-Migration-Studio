@@ -5,14 +5,14 @@ import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { toast } from "sonner";
-import { formatApiError } from "../lib/api";
+import { formatApiError, IS_DEMO } from "../lib/api";
 import { Receipt } from "@phosphor-icons/react";
 
 export default function Login() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("admin@example.com");
-  const [password, setPassword] = useState("admin123");
+  const [email, setEmail] = useState(IS_DEMO ? "" : "admin@example.com");
+  const [password, setPassword] = useState(IS_DEMO ? "" : "admin123");
   const [loading, setLoading] = useState(false);
 
   if (user) return <Navigate to="/" replace />;
@@ -82,7 +82,9 @@ export default function Login() {
               Welcome back.
             </h2>
             <p className="text-sm text-neutral-500 mt-2">
-              Use the seeded admin credentials or create a new account.
+              {IS_DEMO
+                ? "Any email works here. No password needed."
+                : "Use the seeded admin credentials or create a new account."}
             </p>
           </div>
           <div className="space-y-3">
@@ -98,18 +100,20 @@ export default function Login() {
                 className="mt-1.5"
               />
             </div>
-            <div>
-              <Label htmlFor="password" className="text-xs uppercase tracking-[0.2em] font-mono">Password</Label>
-              <Input
-                id="password"
-                data-testid="login-password-input"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="mt-1.5"
-              />
-            </div>
+            {!IS_DEMO && (
+              <div>
+                <Label htmlFor="password" className="text-xs uppercase tracking-[0.2em] font-mono">Password</Label>
+                <Input
+                  id="password"
+                  data-testid="login-password-input"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className="mt-1.5"
+                />
+              </div>
+            )}
           </div>
           <Button
             type="submit"

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { api, formatApiError, API_BASE } from "../lib/api";
+import { api, formatApiError, API_BASE, IS_DEMO } from "../lib/api";
 import StatusPill from "../components/StatusPill";
 import { Button } from "../components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../components/ui/tabs";
@@ -57,7 +57,25 @@ export default function MigrationDetail() {
     }
   };
 
+  // The demo has no address to open, so the report is saved as a file.
+  const saveDemoReport = async (format) => {
+    try {
+      const { data } = await api.get(`/migrations/${id}/report?format=${format}`, { responseType: "blob" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(data);
+      link.download = `migration_${id}.${format}`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    } catch (e) {
+      toast.error(formatApiError(e));
+    }
+  };
+
   const downloadReport = (format) => {
+    if (IS_DEMO) {
+      saveDemoReport(format);
+      return;
+    }
     window.open(`${API_BASE}/migrations/${id}/report?format=${format}`, "_blank");
   };
 
