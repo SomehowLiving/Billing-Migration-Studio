@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { api, formatApiError, API_BASE } from "../lib/api";
+import { api, formatApiError, API_BASE, IS_DEMO } from "../lib/api";
 import { toast } from "sonner";
 import StatusPill from "../components/StatusPill";
 import { Button } from "../components/ui/button";
@@ -159,6 +159,7 @@ export default function OnboardingDetail({ publicMode = false }) {
         <a href={`/share/${data.share_token}`} target="_blank" rel="noreferrer" className="underline truncate">
           /share/{data.share_token}
         </a>
+        {IS_DEMO && <span className="text-neutral-500 shrink-0">Only opens in this browser.</span>}
       </div>
       <PublicView data={data} />
     </div>

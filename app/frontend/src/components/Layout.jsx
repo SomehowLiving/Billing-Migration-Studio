@@ -4,6 +4,7 @@ import {
   Gauge, Database, Stack, ArrowsLeftRight, Receipt, SignOut, Users, Checks,
 } from "@phosphor-icons/react";
 import { useAuth } from "../context/AuthContext";
+import { IS_DEMO } from "../lib/api";
 import { Toaster } from "./ui/sonner";
 
 const navItems = [
@@ -62,6 +63,11 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
+        {IS_DEMO && (
+          <div className="px-5 py-3 text-[11px] text-neutral-500" data-testid="demo-note">
+            Demo data, kept in your browser.
+          </div>
+        )}
         <div className="border-t border-neutral-200 p-3">
           <div className="px-2 py-2 flex items-center justify-between gap-2">
             <div className="min-w-0">
